@@ -1,19 +1,41 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
     <%- include('partials/header') %>
-    <h1>Connexion</h1>
-    <form action="/api/auth/login" method="POST">
-        <label>Email :</label><input type="email" name="email" required><br>
-        <label>Mot de passe :</label><input type="password" name="password" required><br>
-        <button type="submit">Se connecter</button>
-    </form>
-    <p><a href="/register">Créer un compte</a></p>
-    <%- include('partials/footer') %>
+
+        <main>
+            <div class="auth-container">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <h2>Connexion</h2>
+                    <p class="text-muted">Accédez à votre compte</p>
+                </div>
+                <form action="/api/auth/login" method="POST">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" require>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" id="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Se Connecter</button>
+                </form>
+                <div class="text-center" style="margin-top: 1rem;">
+                    <p class="text-muted">Pas encore de compte ? <a href="/register" style="color: var(--accent);">Créer
+                            un compte</a></p>
+                </div>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>

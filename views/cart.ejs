@@ -1,20 +1,67 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Panier</title>
+    <title>Mon Panier - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
     <%- include('partials/header') %>
-    <h1>Votre Panier</h1>
-    <ul>
-        <% cart.forEach(item => { %>
-            <li><%= item.name %> - <%= item.price %> MAD - <%= item.quantity %></li>
-        <% }) %>
-    </ul>
-    <p>Total : <%= total %> MAD</p>
-    <a href="/checkout">Passer à la caisse</a>
-    <%- include('partials/footer') %>
+
+        <main class="container">
+            <div class="text-center" style="margin: 2rem 0;">
+                <h2>Votre Panier</h2>
+            </div>
+
+            <% if (cart.length> 0) { %>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% cart.forEach(item=> { %>
+                            <tr>
+                                <td class="flex items-center gap-sm">
+                                    <img src="<%= item.image %>" alt="<%= item.name %>"
+                                        style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                                    <span>
+                                        <%= item.name %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <%= item.price %> €
+                                </td>
+                                <td>
+                                    <%= item.quantity %>
+                                </td>
+                                <td>
+                                    <%= item.price * item.quantity %> €
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+
+                <div class="flex justify-between items-center" style="margin-top: 2rem;">
+                    <a href="/products" class="btn btn-outline">Continuer vos achats</a>
+                    <a href="/checkout" class="btn btn-primary">Passer la commande</a>
+                </div>
+                <% } else { %>
+                    <div class="text-center" style="padding: 4rem 0;">
+                        <p class="text-muted" style="margin-bottom: 2rem;">Votre panier est vide.</p>
+                        <a href="/products" class="btn btn-primary">Découvrir nos produits</a>
+                    </div>
+                    <% } %>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>

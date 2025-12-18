@@ -1,18 +1,43 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accueil - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
     <%- include('partials/header') %>
 
-    <main>
-        <h2>Bienvenue chez URBN MODA</h2>
-        <p>Découvrez nos vêtements et accessoires tendance pour tous les styles !</p>
-    </main>
+        <main>
+            <section class="hero">
+                <div class="container">
+                    <h1>Bienvenue chez URBN MODA</h1>
+                    <p>Découvrez notre nouvelle collection Printemps-Été 2025. Un style unique pour des personnes
+                        uniques.</p>
+                    <div class="flex gap-sm" style="justify-content: center;">
+                        <a href="/products" class="btn btn-primary">Voir la Collection</a>
+                        <a href="/about" class="btn btn-outline">En Savoir Plus</a>
+                    </div>
+                </div>
+            </section>
 
-    <%- include('partials/footer') %>
+            <!-- Section Vedette (Example) -->
+            <section class="container" style="padding-top: 4rem;">
+                <div class="text-center">
+                    <h2>Tendances du Moment</h2>
+                    <p class="text-muted">Les articles les plus populaires cette semaine</p>
+                </div>
+                <!-- Ici on pourrait inclure quelques produits si on avait la data, sinon lien vers produits -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="/products" class="btn btn-accent">Tout Voir</a>
+                </div>
+            </section>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>

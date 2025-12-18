@@ -1,14 +1,140 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Qui sommes-nous</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
+    <style>
+        .about-hero {
+            background-color: var(--primary);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .about-section {
+            padding: 5rem 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+    </style>
 </head>
+
 <body>
     <%- include('partials/header') %>
-    <h1>URBN MODA</h1>
-    <p>URBN MODA est votre boutique en ligne pour des vêtements tendance et stylés pour tous les goûts.</p>
-    <%- include('partials/footer') %>
+
+        <section class="about-hero">
+            <div class="container">
+                <h1>L'Esprit URBN MODA</h1>
+                <p style="color: #ccc; max-width: 600px; margin: 0 auto;">Plus qu'une marque, un mouvement. Nous
+                    redéfinissons le style urbain pour ceux qui osent s'exprimer.</p>
+            </div>
+        </section>
+
+        <main>
+            <!-- Notre Histoire -->
+            <section class="about-section">
+                <div class="container">
+                    <div class="story-content">
+                        <h2 style="margin-bottom: 2rem;">Notre Histoire</h2>
+                        <p>
+                            Fondée en 2025, <strong>URBN MODA</strong> est née d'une ambition simple : rendre la mode
+                            urbaine accessible sans compromis sur la qualité.
+                            Ce qui a commencé comme un petit projet passionné dans un garage est devenu une destination
+                            incontournable pour les amateurs de streetwear moderne.
+                        </p>
+                        <p>
+                            Nous croyons que le vêtement est le premier moyen d'expression de soi. Chaque pièce de nos
+                            collections est pensée pour raconter une histoire,
+                            mêlant esthétique contemporaine et confort absolu.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nos Valeurs -->
+            <section class="about-section" style="background-color: var(--bg-body);">
+                <div class="container">
+                    <div class="text-center">
+                        <h2>Nos Valeurs</h2>
+                        <p class="text-muted">Ce qui nous guide au quotidien</p>
+                    </div>
+
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <span class="value-icon">💎</span>
+                            <h3>Qualité Premium</h3>
+                            <p class="text-muted">Des matériaux soigneusement sélectionnés pour durer dans le temps et
+                                résister à votre rythme de vie.</p>
+                        </div>
+                        <div class="value-card">
+                            <span class="value-icon">🌍</span>
+                            <h3>Éco-Responsabilité</h3>
+                            <p class="text-muted">Nous nous engageons petit à petit vers une mode plus durable et
+                                respectueuse de l'environnement.</p>
+                        </div>
+                        <div class="value-card">
+                            <span class="value-icon">🎨</span>
+                            <h3>Créativité</h3>
+                            <p class="text-muted">Nous repoussons les limites du design pour vous offrir des pièces
+                                uniques qui sortent du lot.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="about-section text-center">
+                <div class="container">
+                    <h2>Rejoignez l'aventure</h2>
+                    <p class="text-muted" style="margin-bottom: 2rem;">Découvrez nos dernières collections et trouvez
+                        votre style.</p>
+                    <a href="/products" class="btn btn-primary">Voir la Boutique</a>
+                </div>
+            </section>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>

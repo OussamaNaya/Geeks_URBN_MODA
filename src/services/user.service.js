@@ -6,9 +6,13 @@ const bcrypt = require('bcryptjs');
  * @param {Object} userData {name, email, password, role}
  */
 exports.createUser = async (userData) => {
-  const { name, email, password, role } = userData;
+  const { name, email, password } = userData;
 
-  if(role != "user" && role != "admin"){
+  // valeur par défaut + normalisation
+  let role = userData.role?.toLowerCase().trim() || "user";
+
+
+  if (role != "user" && role != "admin") {
     throw new Error("Role invalid !");
   }
 
@@ -33,7 +37,7 @@ exports.createUser = async (userData) => {
  * Récupérer tous les utilisateurs
  */
 exports.getAllUsers = async () => {
-    return await User.find().select('-password');
+  return await User.find().select('-password');
 };
 
 /**
@@ -41,7 +45,7 @@ exports.getAllUsers = async () => {
  * @param {String} id
  */
 exports.getUserById = async (id) => {
-    return await User.findById(id).select('-password');
+  return await User.findById(id).select('-password');
 };
 
 /**
@@ -49,7 +53,7 @@ exports.getUserById = async (id) => {
  * @param {String} email
  */
 exports.getUserByEmail = async (email) => {
-    return await User.findOne({ email });
+  return await User.findOne({ email });
 };
 
 /**
@@ -58,12 +62,12 @@ exports.getUserByEmail = async (email) => {
  * @param {Object} updateData
  */
 exports.updateUser = async (id, updateData) => {
-    // Si le mot de passe est modifié, le hasher
-    if (updateData.password) {
-        const salt = await bcrypt.genSalt(10);
-        updateData.password = await bcrypt.hash(updateData.password, salt);
-    }
-    return await User.findByIdAndUpdate(id, updateData, { new: true }).select('-password');
+  // Si le mot de passe est modifié, le hasher
+  if (updateData.password) {
+    const salt = await bcrypt.genSalt(10);
+    updateData.password = await bcrypt.hash(updateData.password, salt);
+  }
+  return await User.findByIdAndUpdate(id, updateData, { new: true }).select('-password');
 };
 
 /**
@@ -71,5 +75,5 @@ exports.updateUser = async (id, updateData) => {
  * @param {String} id
  */
 exports.deleteUser = async (id) => {
-    return await User.findByIdAndDelete(id);
+  return await User.findByIdAndDelete(id);
 };

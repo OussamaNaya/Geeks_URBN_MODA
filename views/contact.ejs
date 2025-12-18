@@ -1,19 +1,166 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Contact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
+    <style>
+        .contact-hero {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .contact-wrapper {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            color: var(--accent);
+            font-size: 1.25rem;
+            background: rgba(255, 77, 77, 0.1);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .contact-label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text {
+            color: var(--text-muted);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            background-color: #eee;
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
     <%- include('partials/header') %>
-    <h1>Contactez-nous</h1>
-    <form action="/contact" method="POST">
-        <label>Nom :</label><input type="text" name="name"><br>
-        <label>Email :</label><input type="email" name="email"><br>
-        <label>Message :</label><textarea name="message"></textarea><br>
-        <button type="submit">Envoyer</button>
-    </form>
-    <%- include('partials/footer') %>
+
+        <section class="contact-hero">
+            <div class="container">
+                <h1>Contactez-nous</h1>
+                <p style="color: #ccc; max-width: 500px; margin: 0 auto;">Une question ? Un partenariat ? Notre équipe
+                    est à votre écoute.</p>
+            </div>
+        </section>
+
+        <main class="container">
+            <div class="contact-wrapper">
+                <!-- Colonne Informations -->
+                <div>
+                    <h2>Retrouvez-nous</h2>
+                    <p class="text-muted" style="margin-bottom: 2rem;">Nous sommes basés au cœur de la ville, là où la
+                        mode se crée.</p>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <span class="contact-label">Notre Adresse</span>
+                                <span class="contact-text">123 Avenue de la Mode, 75001 Paris, France</span>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <span class="contact-text">contact@urbnmoda.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <span class="contact-label">Téléphone</span>
+                                <span class="contact-text">+33 1 23 45 67 89</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-container" style="padding: 0; overflow: hidden;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.2922926156743895!3d48.85837007928757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1647525468754!5m2!1sfr!2sfr"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Colonne Formulaire -->
+                <div>
+                    <div class="auth-container" style="margin: 0; max-width: 100%;">
+                        <h3 style="margin-bottom: 1.5rem;">Envoyez un message</h3>
+                        <form action="/contact" method="POST">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nom Complet</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Votre nom"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-control"
+                                    placeholder="votre@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Sujet</label>
+                                <input type="text" id="subject" name="subject" class="form-control"
+                                    placeholder="Objet de votre demande">
+                            </div>
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" name="message" class="form-control" rows="5"
+                                    placeholder="Comment pouvons-nous vous aider ?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer le
+                                Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>

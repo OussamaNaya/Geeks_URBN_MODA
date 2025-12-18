@@ -1,28 +1,145 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Produits - URBN MODA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Collections - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
+    <style>
+        .products-hero {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .products-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .filters-sidebar {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-list a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .filter-list a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .products-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
     <%- include('partials/header') %>
 
-    <main>
-        <h2>Nos Produits</h2>
-        <ul class="products">
-            <% products.forEach(product => { %>
-                <li>
-                    <a href="/products/<%= product._id %>">
-                        <img src="<%= product.image %>" alt="<%= product.name %>">
-                        <h3><%= product.name %></h3>
-                        <p><%= product.price %> MAD</p>
-                    </a>
-                </li>
-            <% }) %>
-        </ul>
-    </main>
+        <section class="products-hero">
+            <div class="container">
+                <h1>Nos Collections</h1>
+                <p style="color: #ccc; max-width: 600px; margin: 0 auto;">Explorez les dernières tendances. Des pièces
+                    uniques pour un style affirmé.</p>
+            </div>
+        </section>
 
-    <%- include('partials/footer') %>
+        <main class="container">
+            <div class="products-layout">
+                <!-- Sidebar Filtres (Visuel) -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <span class="filter-title">Catégories</span>
+                        <ul class="filter-list">
+                            <li><a href="#">Tout voir</a></li>
+                            <li><a href="#">Hommes</a></li>
+                            <li><a href="#">Femmes</a></li>
+                            <li><a href="#">Accessoires</a></li>
+                            <li><a href="#">Nouveautés</a></li>
+                        </ul>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-title">Prix</span>
+                        <ul class="filter-list">
+                            <li><a href="#">Moins de 50€</a></li>
+                            <li><a href="#">50€ - 100€</a></li>
+                            <li><a href="#">100€ - 200€</a></li>
+                            <li><a href="#">Plus de 200€</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Grille Produits -->
+                <div>
+                    <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+                        <span class="text-muted">
+                            <%= products.length %> articles trouvés
+                        </span>
+                        <select class="form-control" style="width: auto;">
+                            <option>Trier par : Pertinence</option>
+                            <option>Prix : Croissant</option>
+                            <option>Prix : Décroissant</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid" style="padding-top: 0;">
+                        <% products.forEach(product=> { %>
+                            <div class="product-card">
+                                <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
+                                <div class="product-info">
+                                    <h3>
+                                        <%= product.name %>
+                                    </h3>
+                                    <p class="product-price">
+                                        <%= product.price %> €
+                                    </p>
+                                    <a href="/products/<%= product._id %>" class="btn btn-outline"
+                                        style="margin-top: 0.5rem; width: 100%;">Voir Détails</a>
+                                </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>

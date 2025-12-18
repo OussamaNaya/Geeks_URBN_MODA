@@ -1,19 +1,67 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Checkout</title>
+    <title>Checkout - URBN MODA</title>
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
     <%- include('partials/header') %>
-    <h1>Checkout</h1>
-    <p>Montant total : <%= total %> MAD</p>
-    <form action="/checkout" method="POST">
-        <label>Nom :</label><input type="text" name="name"><br>
-        <label>Adresse :</label><input type="text" name="address"><br>
-        <button type="submit">Confirmer la commande</button>
-    </form>
-    <%- include('partials/header') %>
+
+        <main class="container">
+            <div class="auth-container" style="max-width: 600px;">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <h2>Validation de la Commande</h2>
+                    <p class="text-muted">Finalisez votre achat</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>Résumé du panier</h4>
+                    <ul style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1rem;">
+                        <% cart.forEach(item=> { %>
+                            <li class="flex justify-between"
+                                style="margin-bottom: 0.5rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">
+                                <span>
+                                    <%= item.name %> (x<%= item.quantity %>)
+                                </span>
+                                <span>
+                                    <%= item.price * item.quantity %> €
+                                </span>
+                            </li>
+                            <% }) %>
+                                <li class="flex justify-between" style="margin-top: 1rem; font-weight: 700;">
+                                    <span>Total</span>
+                                    <span>
+                                        <%= cart.reduce((acc, item)=> acc + (item.price * item.quantity), 0) %> €
+                                    </span>
+                                </li>
+                    </ul>
+                </div>
+
+                <form action="/api/checkout/process" method="POST"> <!-- Route fictive pour l'exemple -->
+                    <h4 style="margin-bottom: 1rem;">Information de livraison</h4>
+                    <div class="form-group">
+                        <label for="address" class="form-label">Adresse de livraison</label>
+                        <textarea id="address" name="address" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <h4 style="margin-bottom: 1rem; margin-top: 1.5rem;">Paiement</h4>
+                    <div class="form-group">
+                        <label class="form-label">Numéro de carte</label>
+                        <input type="text" class="form-control" placeholder="**** **** **** ****">
+                    </div>
+
+                    <div class="flex gap-sm" style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">Payer et Commander</button>
+                        <a href="/cart" class="btn btn-outline">Retour au Panier</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
 </body>
+
 </html>
