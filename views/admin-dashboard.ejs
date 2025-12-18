@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - URBN MODA</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="container">
+            <div style="margin: 3rem 0;">
+                <h1 class="text-center">Tableau de Bord</h1>
+
+                <div class="admin-grid" style="margin-top: 2rem;">
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <%= stats.products %>
+                        </div>
+                        <div class="stat-label">Produits en ligne</div>
+                        <a href="/products" class="btn btn-outline" style="margin-top: 1rem; width: 100%;">Gérer</a>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <%= stats.users %>
+                        </div>
+                        <div class="stat-label">Utilisateurs inscrits</div>
+                        <a href="/admin/users" class="btn btn-outline" style="margin-top: 1rem; width: 100%;">Gérer</a>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS SECTION -->
+                <div class="section" style="margin-top: 3rem;">
+                    <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+                        <h2>Analytics</h2>
+                        <div class="flex gap-sm"
+                            style="background: white; padding: 1rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                            <select id="monthSelect" class="form-control" style="width: auto; margin-bottom: 0;">
+                                <% const months=['Janvier', 'Février' , 'Mars' , 'Avril' , 'Mai' , 'Juin' , 'Juillet'
+                                    , 'Août' , 'Septembre' , 'Octobre' , 'Novembre' , 'Décembre' ]; %>
+                                    <% months.forEach((m, i)=> { %>
+                                        <option value="<%= i + 1 %>" <%=(new Date().getMonth()===i) ? 'selected' : '' %>
+                                            ><%= m %>
+                                        </option>
+                                        <% }) %>
+                            </select>
+                            <select id="yearSelect" class="form-control" style="width: auto; margin-bottom: 0;">
+                                <option value="2025" selected>2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                            <button onclick="loadDashboard()" class="btn btn-primary">Actualiser</button>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                        <!-- 1. Daily Sales -->
+                        <div
+                            style="grid-column: span 2; background: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                            <h3 class="text-center" style="margin-bottom: 1rem;">Evolution Journalière (Chiffre
+                                d'Affaires)</h3>
+                            <div style="height: 300px;">
+                                <canvas id="dailyChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 2. Category Sales -->
+                        <div
+                            style="background: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                            <h3 class="text-center" style="margin-bottom: 1rem;">Par Catégorie</h3>
+                            <div style="height: 300px;">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- 3. Genre Sales -->
+                        <div
+                            style="background: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                            <h3 class="text-center" style="margin-bottom: 1rem;">Par Genre</h3>
+                            <div style="height: 300px;">
+                                <canvas id="genreChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-actions-grid section" style="margin-top: 3rem;">
+                    <h2>Actions Rapides</h2>
+                    <div class="flex gap-md" style="flex-wrap: wrap; margin-top: 1.5rem;">
+                        <a href="/admin/products/add" class="btn btn-primary">+ Ajouter un Produit</a>
+                        <a href="/products" class="btn btn-primary">Voir la Boutique</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            let charts = { daily: null, category: null, genre: null };
+
+            async function loadDashboard() {
+                const month = document.getElementById('monthSelect').value;
+                const year = document.getElementById('yearSelect').value;
+                const daysInMonth = new Date(year, month, 0).getDate();
+
+                // 1. Load Daily (Line Chart)
+                try {
+                    const res = await fetch(`/api/admin/analytics/daily?month=${month}&year=${year}`);
+                    const data = await res.json();
+
+                    const labels = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+                    const values = new Array(daysInMonth).fill(0);
+                    data.forEach(item => values[item._id - 1] = item.total);
+
+                    updateChart('daily', 'dailyChart', 'line', labels, values, 'Ventes (DHS)', '#4F46E5');
+                } catch (e) { console.error("Error daily", e); }
+
+                // 2. Load Categories (Bar Chart)
+                try {
+                    const res = await fetch(`/api/admin/analytics/categories?month=${month}&year=${year}`);
+                    const data = await res.json();
+                    const labels = data.map(d => d._id ? (d._id.charAt(0).toUpperCase() + d._id.slice(1)) : 'Inconnu');
+                    const values = data.map(d => d.revenue);
+
+                    updateChart('category', 'categoryChart', 'bar', labels, values, 'Ventes (DHS)', '#36A2EB');
+                } catch (e) { console.error("Error category", e); }
+
+                // 3. Load Genres (Bar Chart)
+                try {
+                    const res = await fetch(`/api/admin/analytics/genres?month=${month}&year=${year}`);
+                    const data = await res.json();
+                    const labels = data.map(d => d._id ? (d._id.charAt(0).toUpperCase() + d._id.slice(1)) : 'Inconnu');
+                    const values = data.map(d => d.revenue);
+
+                    updateChart('genre', 'genreChart', 'bar', labels, values, 'Ventes (DHS)', '#FF6384');
+                } catch (e) { console.error("Error genre", e); }
+            }
+
+            function updateChart(key, canvasId, type, labels, data, label, color) {
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                if (charts[key]) charts[key].destroy();
+
+                charts[key] = new Chart(ctx, {
+                    type: type,
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: label,
+                            data: data,
+                            borderColor: color,
+                            backgroundColor: color + 'cf', // more opacity for bars
+                            fill: type === 'line',
+                            tension: 0.3,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', loadDashboard);
+        </script>
+
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>

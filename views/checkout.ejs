@@ -40,21 +40,36 @@
                     </ul>
                 </div>
 
-                <form action="/api/checkout/process" method="POST"> <!-- Route fictive pour l'exemple -->
-                    <h4 style="margin-bottom: 1rem;">Information de livraison</h4>
+                <form action="/api/checkout/process" method="POST">
+                    <h4 style="margin-bottom: 1rem;">Vos Coordonnées</h4>
+
+                    <div class="form-group">
+                        <label for="fullname" class="form-label">Nom Complet</label>
+                        <input type="text" id="fullname" name="fullname" class="form-control" placeholder="Jean Dupont"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email (Gmail)</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                            placeholder="jean.dupont@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+33 6 12 34 56 78"
+                            required>
+                    </div>
+
                     <div class="form-group">
                         <label for="address" class="form-label">Adresse de livraison</label>
                         <textarea id="address" name="address" class="form-control" rows="3" required></textarea>
                     </div>
 
-                    <h4 style="margin-bottom: 1rem; margin-top: 1.5rem;">Paiement</h4>
-                    <div class="form-group">
-                        <label class="form-label">Numéro de carte</label>
-                        <input type="text" class="form-control" placeholder="**** **** **** ****">
-                    </div>
+
 
                     <div class="flex gap-sm" style="margin-top: 2rem;">
-                        <button type="submit" class="btn btn-accent" style="width: 100%;">Payer et Commander</button>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">Commander</button>
                         <a href="/cart" class="btn btn-outline">Retour au Panier</a>
                     </div>
                 </form>

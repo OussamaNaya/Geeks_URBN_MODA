@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un Produit - Admin</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="container">
+            <div class="auth-container" style="max-width: 600px;">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <h2>Modifier le Produit</h2>
+                </div>
+                <form id="editProductForm">
+                    <input type="hidden" id="productId" value="<%= product._id %>">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nom du produit</label>
+                        <input type="text" id="name" name="name" class="form-control" value="<%= product.name %>"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price" class="form-label">Prix (€)</label>
+                        <input type="number" id="price" name="price" class="form-control" step="0.01"
+                            value="<%= product.price %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description" class="form-label">Description Courte</label>
+                        <textarea id="description" name="description" class="form-control"
+                            rows="2"><%= product.description %></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="descriptionDetail" class="form-label">Description Détaillée</label>
+                        <textarea id="descriptionDetail" name="descriptionDetail" class="form-control"
+                            rows="5"><%= product.descriptionDetail || '' %></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="genre" class="form-label">Genre</label>
+                        <select id="genre" name="genre" class="form-control" required>
+                            <option value="">-- Choisir un genre --</option>
+                            <option value="homme" <%=product.genre==='homme' ? 'selected' : '' %>>Homme</option>
+                            <option value="femme" <%=product.genre==='femme' ? 'selected' : '' %>>Femme</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category" class="form-label">Catégorie</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="">-- Choisir une catégorie --</option>
+                            <option value="chaussure" <%=product.category==='chaussure' ? 'selected' : '' %>>Chaussure
+                            </option>
+                            <option value="pantalon" <%=product.category==='pantalon' ? 'selected' : '' %>>Pantalon
+                            </option>
+                            <option value="jacket" <%=product.category==='jacket' ? 'selected' : '' %>>Jacket</option>
+                            <option value="robe" <%=product.category==='robe' ? 'selected' : '' %>>Robe</option>
+                            <option value="haut" <%=product.category==='haut' ? 'selected' : '' %>>Haut</option>
+                            <option value="bas" <%=product.category==='bas' ? 'selected' : '' %>>Bas</option>
+                            <option value="casquette" <%=product.category==='casquette' ? 'selected' : '' %>>Casquette
+                            </option>
+                            <option value="accessoire" <%=product.category==='accessoire' ? 'selected' : '' %>
+                                >Accessoire</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="image" class="form-label">URL de l'image</label>
+                        <input type="text" id="image" name="image" class="form-control" value="<%= product.image %>"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Mettre à jour</button>
+                </form>
+            </div>
+        </main>
+
+        <script>
+            document.getElementById('editProductForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('productId').value;
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData.entries());
+
+                try {
+                    const response = await fetch('/api/products/' + id, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+
+                    if (response.ok) {
+                        alert('Produit mis à jour avec succès');
+                        window.location.href = '/products';
+                    } else {
+                        alert('Erreur lors de la mise à jour');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Erreur réseau');
+                }
+            });
+        </script>
+</body>
+
+</html>

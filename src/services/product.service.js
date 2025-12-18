@@ -1,8 +1,23 @@
 const Product = require('../models/product.model');
 
 // Récupérer tous les produits
-exports.getAllProducts = async () => {
-    return await Product.find();
+// Récupérer tous les produits (avec filtres optionnels)
+exports.getAllProducts = async (filters = {}) => {
+    const query = {};
+
+    if (filters.search) {
+        query.name = { $regex: filters.search, $options: 'i' }; // Recherche insensible à la casse
+    }
+    if (filters.category) {
+        query.category = filters.category;
+    }
+    if (filters.genre) {
+        query.genre = filters.genre;
+    }
+    if (filters.maxPrice) {
+        query.price = { $lte: filters.maxPrice };
+    }
+    return await Product.find(query);
 };
 
 // Récupérer un produit par ID

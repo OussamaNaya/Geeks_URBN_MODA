@@ -14,28 +14,150 @@
         <main>
             <section class="hero">
                 <div class="container">
-                    <h1>Bienvenue chez URBN MODA</h1>
-                    <p>Découvrez notre nouvelle collection Printemps-Été 2025. Un style unique pour des personnes
-                        uniques.</p>
-                    <div class="flex gap-sm" style="justify-content: center;">
-                        <a href="/products" class="btn btn-primary">Voir la Collection</a>
-                        <a href="/about" class="btn btn-outline">En Savoir Plus</a>
+                    <h1 class="animate-fade-up">Redéfinissez Votre Style</h1>
+                    <p class="animate-fade-up delay-100">Découvrez notre nouvelle collection Printemps-Été 2025.
+                        L'élégance urbaine à son apogée.</p>
+                    <div class="flex gap-sm animate-fade-up delay-200" style="justify-content: center;">
+                        <a href="/products" class="btn btn-primary"
+                            style="background: white; color: black; border: none;">Explorer la Collection</a>
+                        <a href="/about" class="btn btn-outline"
+                            style="border-color: rgba(255,255,255,0.3); color: white;">Notre Histoire</a>
                     </div>
                 </div>
             </section>
 
-            <!-- Section Vedette (Example) -->
-            <section class="container" style="padding-top: 4rem;">
-                <div class="text-center">
-                    <h2>Tendances du Moment</h2>
-                    <p class="text-muted">Les articles les plus populaires cette semaine</p>
+            <!-- Features -->
+            <section class="features-section">
+                <div class="container">
+                    <div class="features-grid">
+                        <div class="feature-card animate-fade-up delay-300">
+                            <span class="feature-icon">🚀</span>
+                            <h3>Livraison Express</h3>
+                            <p class="text-muted">Recevez vos articles en 24/48h partout en France.</p>
+                        </div>
+                        <div class="feature-card animate-fade-up delay-300">
+                            <span class="feature-icon">💎</span>
+                            <h3>Qualité Premium</h3>
+                            <p class="text-muted">Des matériaux sélectionnés avec soin pour durer.</p>
+                        </div>
+                        <div class="feature-card animate-fade-up delay-300">
+                            <span class="feature-icon">🛡️</span>
+                            <h3>Paiement Sécurisé</h3>
+                            <p class="text-muted">Transactions 100% sécurisées et cryptées.</p>
+                        </div>
+                    </div>
                 </div>
-                <!-- Ici on pourrait inclure quelques produits si on avait la data, sinon lien vers produits -->
-                <div style="text-align: center; margin-top: 2rem;">
-                    <a href="/products" class="btn btn-accent">Tout Voir</a>
+            </section>
+
+            <!-- Categories Showcase -->
+            <section class="container">
+                <div class="text-center" style="margin-top: 4rem;">
+                    <h2>Collections</h2>
+                    <p class="text-muted">Choisissez votre univers</p>
+                </div>
+                <div class="category-showcase">
+                    <a href="/products?genre=homme" class="cat-banner">
+                        <img src="https://images.unsplash.com/photo-1488161628813-99c974fc5bcd?w=800&q=80" alt="Homme">
+                        <div class="cat-banner-content">
+                            <h3>Homme</h3>
+                            <span class="btn btn-primary">Découvrir</span>
+                        </div>
+                    </a>
+                    <a href="/products?genre=femme" class="cat-banner">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80" alt="Femme">
+                        <div class="cat-banner-content">
+                            <h3>Femme</h3>
+                            <span class="btn btn-primary">Découvrir</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="newsletter-section">
+                <div class="container newsletter-box">
+                    <h2>Restez Informé</h2>
+                    <p>Inscrivez-vous pour recevoir nos offres exclusives.</p>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); alert('Merci de votre inscription !');">
+                        <input type="email" class="form-control" placeholder="Votre email"
+                            style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+                        <button type="submit" class="btn btn-accent">Rejoindre</button>
+                    </form>
                 </div>
             </section>
         </main>
+
+        <!-- Chatbox Widget -->
+        <div id="chat-widget" class="chat-widget">
+            <button id="chat-toggle" class="chat-toggle btn btn-primary">
+                💬 Aide
+            </button>
+
+            <div id="chat-window" class="chat-window">
+                <div class="chat-header">
+                    <h4>Support URBN MODA</h4>
+                    <button onclick="toggleChat()" class="close-chat">×</button>
+                </div>
+                <div id="chat-messages" class="chat-messages">
+                    <div class="message bot">
+                        Bonjour ! Comment puis-je vous aider aujourd'hui ?
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Écrivez votre message..."
+                        onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()" class="btn btn-accent"
+                        style="padding: 0.5rem 1rem;">Envoyer</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const chatWidget = document.getElementById('chat-widget');
+            const chatWindow = document.getElementById('chat-window');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatToggle = document.getElementById('chat-toggle');
+
+            chatToggle.onclick = toggleChat;
+
+            function toggleChat() {
+                chatWidget.classList.toggle('open');
+                if (chatWidget.classList.contains('open')) {
+                    setTimeout(() => chatInput.focus(), 300);
+                }
+            }
+
+            function handleEnter(e) {
+                if (e.key === 'Enter') sendMessage();
+            }
+
+            function sendMessage() {
+                const text = chatInput.value.trim();
+                if (!text) return;
+
+                // Add User Message
+                addMessage(text, 'user');
+                chatInput.value = '';
+
+                // Simulate Bot Response
+                setTimeout(() => {
+                    let reply = "Merci pour votre message. Un conseiller va vous répondre sous peu.";
+                    if (text.toLowerCase().includes('livraison')) reply = "La livraison prend 24 à 48h ouvrées.";
+                    if (text.toLowerCase().includes('retour')) reply = "Vous avez 30 jours pour changer d'avis.";
+                    addMessage(reply, 'bot');
+                }, 1000);
+            }
+
+            function addMessage(text, sender) {
+                const div = document.createElement('div');
+                div.className = `message ${sender}`;
+                div.innerText = text;
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        </script>
 
         <%- include('partials/footer') %>
 </body>

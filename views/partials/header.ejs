@@ -7,13 +7,21 @@
             <ul>
                 <li><a href="/">Accueil</a></li>
                 <li><a href="/products">Produits</a></li>
-                <li><a href="/about">Qui Sommes Nous</a></li>
-                <li><a href="/contact">Contact</a></li>
+                <% if (typeof user !=='undefined' && user && user.role==='admin' ) { %>
+                    <li><a href="/admin/dashboard" style="color: var(--accent); font-weight: 700;">Admin</a></li>
+                    <% } %>
+                        <li><a href="/about">Qui Sommes Nous</a></li>
+                        <li><a href="/contact">Contact</a></li>
             </ul>
         </nav>
         <div class="nav-actions">
             <a href="/cart" class="btn btn-outline">Panier</a>
-            <a href="/login" class="btn btn-primary">Connexion</a>
+            <% if (typeof user !=='undefined' && user) { %>
+                <span style="font-weight: 600; margin-right: 10px;">Bonjour, <%= user.name %></span>
+                <a href="/logout" class="btn btn-primary">Déconnexion</a>
+                <% } else { %>
+                    <a href="/login" class="btn btn-primary">Connexion</a>
+                    <% } %>
         </div>
     </div>
 </header>

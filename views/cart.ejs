@@ -16,46 +16,70 @@
             </div>
 
             <% if (cart.length> 0) { %>
-                <table class="cart-table">
-                    <thead>
-                        <tr>
-                            <th>Produit</th>
-                            <th>Prix</th>
-                            <th>Quantité</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <% cart.forEach(item=> { %>
+                <div class="cart-container-box">
+                    <table class="cart-table">
+                        <thead>
                             <tr>
-                                <td class="flex items-center gap-sm">
-                                    <img src="<%= item.image %>" alt="<%= item.name %>"
-                                        style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
-                                    <span>
-                                        <%= item.name %>
-                                    </span>
-                                </td>
-                                <td>
-                                    <%= item.price %> €
-                                </td>
-                                <td>
-                                    <%= item.quantity %>
-                                </td>
-                                <td>
-                                    <%= item.price * item.quantity %> €
-                                </td>
+                                <th style="width: 50%;">Produit</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Total</th>
                             </tr>
-                            <% }) %>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            <% cart.forEach(item=> { %>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-sm">
+                                            <img src="<%= item.image %>" alt="<%= item.name %>" class="cart-item-image">
+                                            <div class="cart-item-info">
+                                                <span class="cart-item-name">
+                                                    <%= item.name %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="cart-item-price">
+                                        <%= item.price %> €
+                                    </td>
+                                    <td>
+                                        <div class="qty-counter">
+                                            <a href="/cart/update/<%= item.id %>?action=decrease" class="qty-btn">-</a>
+                                            <span class="qty-value">
+                                                <%= item.quantity %>
+                                            </span>
+                                            <a href="/cart/update/<%= item.id %>?action=increase" class="qty-btn">+</a>
+                                        </div>
+                                    </td>
+                                    <td class="cart-item-total">
+                                        <%= item.price * item.quantity %> €
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+
+                    <div class="cart-summary">
+                        <div class="flex justify-between items-center"
+                            style="border-top: 1px solid #eee; padding-top: 1.5rem; margin-top: 1rem;">
+                            <span style="font-size: 1.2rem; font-weight: 600;">Total Global</span>
+                            <span class="cart-total-price">
+                                <%= cart.reduce((acc, item)=> acc + (item.price * item.quantity), 0) %> €
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="flex justify-between items-center" style="margin-top: 2rem;">
-                    <a href="/products" class="btn btn-outline">Continuer vos achats</a>
-                    <a href="/checkout" class="btn btn-primary">Passer la commande</a>
+                    <a href="/products" class="btn btn-outline">← Continuer vos achats</a>
+                    <a href="/checkout" class="btn btn-primary">Passer la commande →</a>
                 </div>
                 <% } else { %>
-                    <div class="text-center" style="padding: 4rem 0;">
-                        <p class="text-muted" style="margin-bottom: 2rem;">Votre panier est vide.</p>
+                    <div class="text-center empty-cart-state">
+                        <div style="font-size: 4rem; opacity: 0.2; margin-bottom: 1rem;">🛒</div>
+                        <h3>Votre panier est vide</h3>
+                        <p class="text-muted" style="margin-bottom: 2rem;">Il semblerait que vous n'ayez rien ajouté
+                            pour le moment.</p>
                         <a href="/products" class="btn btn-primary">Découvrir nos produits</a>
                     </div>
                     <% } %>

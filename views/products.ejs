@@ -72,74 +72,231 @@
 <body>
     <%- include('partials/header') %>
 
-        <section class="products-hero">
-            <div class="container">
-                <h1>Nos Collections</h1>
-                <p style="color: #ccc; max-width: 600px; margin: 0 auto;">Explorez les dernières tendances. Des pièces
-                    uniques pour un style affirmé.</p>
-            </div>
-        </section>
-
-        <main class="container">
-            <div class="products-layout">
-                <!-- Sidebar Filtres (Visuel) -->
-                <aside class="filters-sidebar">
-                    <div class="filter-group">
-                        <span class="filter-title">Catégories</span>
-                        <ul class="filter-list">
-                            <li><a href="#">Tout voir</a></li>
-                            <li><a href="#">Hommes</a></li>
-                            <li><a href="#">Femmes</a></li>
-                            <li><a href="#">Accessoires</a></li>
-                            <li><a href="#">Nouveautés</a></li>
-                        </ul>
-                    </div>
-                    <div class="filter-group">
-                        <span class="filter-title">Prix</span>
-                        <ul class="filter-list">
-                            <li><a href="#">Moins de 50€</a></li>
-                            <li><a href="#">50€ - 100€</a></li>
-                            <li><a href="#">100€ - 200€</a></li>
-                            <li><a href="#">Plus de 200€</a></li>
-                        </ul>
-                    </div>
-                </aside>
-
-                <!-- Grille Produits -->
-                <div>
-                    <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
-                        <span class="text-muted">
-                            <%= products.length %> articles trouvés
-                        </span>
-                        <select class="form-control" style="width: auto;">
-                            <option>Trier par : Pertinence</option>
-                            <option>Prix : Croissant</option>
-                            <option>Prix : Décroissant</option>
-                        </select>
+        <% if (typeof user !=='undefined' && user && user.role==='admin' ) { %>
+            <!-- ADMIN VIEW -->
+            <main class="container products-page">
+                <div style="margin-bottom: 2rem;">
+                    <div class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+                        <h1>Gestion des Produits</h1>
+                        <a href="/admin/products/add" class="btn btn-primary">
+                            <span style="font-size: 1.2rem; margin-right: 0.5rem;">+</span> Ajouter
+                        </a>
                     </div>
 
-                    <div class="products-grid" style="padding-top: 0;">
-                        <% products.forEach(product=> { %>
-                            <div class="product-card">
-                                <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
-                                <div class="product-info">
-                                    <h3>
-                                        <%= product.name %>
-                                    </h3>
-                                    <p class="product-price">
-                                        <%= product.price %> €
-                                    </p>
-                                    <a href="/products/<%= product._id %>" class="btn btn-outline"
-                                        style="margin-top: 0.5rem; width: 100%;">Voir Détails</a>
-                                </div>
-                            </div>
-                            <% }) %>
+                    <div style="overflow-x: auto;">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Nom</th>
+                                    <th>Infos</th>
+                                    <th>Prix</th>
+                                    <th>Genre</th>
+                                    <th>Catégorie</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% products.forEach(product=> { %>
+                                    <tr>
+                                        <td>
+                                            <img src="<%= product.image %>" alt="<%= product.name %>"
+                                                style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                                        </td>
+                                        <td style="font-weight: 500;">
+                                            <%= product.name %>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">
+                                                <%= product.descriptionDetail ? product.descriptionDetail.substring(0,
+                                                    30) + '...' : (product.description ?
+                                                    product.description.substring(0, 30) + '...' : '' ) %>
+                                            </small>
+                                        </td>
+                                        <td style="color: var(--accent); font-weight: 700;">
+                                            <%= product.price %> €
+                                        </td>
+                                        <td>
+                                            <%= product.genre %>
+                                        </td>
+                                        <td>
+                                            <%= product.category %>
+                                        </td>
+                                        <td>
+                                            <div class="flex gap-sm">
+                                                <a href="/admin/products/edit/<%= product._id %>"
+                                                    class="btn btn-outline" style="padding: 0.5rem;">Modifier</a>
+                                                <button onclick="deleteProduct('<%= product._id %>')"
+                                                    class="btn btn-accent" style="padding: 0.5rem;">Supprimer</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            </div>
-        </main>
 
-        <%- include('partials/footer') %>
+                <script>
+                    async function deleteProduct(id) {
+                        if (confirm('Êtes-vous sûr de vouloir supprimer ce produit définitivement ?')) {
+                            try {
+                                const response = await fetch('/api/products/' + id, { method: 'DELETE' });
+                                if (response.ok) {
+                                    window.location.reload();
+                                } else {
+                                    alert('Impossible de supprimer le produit.');
+                                }
+                            } catch (err) {
+                                console.error(err);
+                                alert('Erreur réseau.');
+                            }
+                        }
+                    }
+                </script>
+            </main>
+            <% } else { %>
+                <!-- USER VIEW -->
+                <section class="products-hero">
+                    <div class="container">
+                        <h1>Nos Collections</h1>
+                        <p style="color: #ccc; max-width: 600px; margin: 0 auto;">Explorez les dernières tendances. Des
+                            pièces uniques pour un style affirmé.</p>
+                    </div>
+                </section>
+
+                <main class="container">
+                    <div class="products-layout">
+                        <!-- Sidebar Filtres (Visuel) -->
+                        <aside class="filters-sidebar">
+                            <!-- SEARCH INPUT -->
+                            <div style="margin-bottom: 2rem;">
+                                <form action="/products" method="GET">
+                                    <div class="flex gap-sm">
+                                        <input type="text" name="search" class="form-control"
+                                            placeholder="Rechercher..."
+                                            value="<%= typeof filters !== 'undefined' ? filters.search : '' %>"
+                                            style="margin-bottom: 0;">
+                                        <button type="submit" class="btn btn-primary"
+                                            style="padding: 0.5rem 1rem;">🔍</button>
+                                    </div>
+                                    <!-- Preserve other filters -->
+                                    <% if (typeof filters !=='undefined' ) { %>
+                                        <% if (filters.category) { %><input type="hidden" name="category"
+                                                value="<%= filters.category %>">
+                                            <% } %>
+                                                <% if (filters.genre) { %><input type="hidden" name="genre"
+                                                        value="<%= filters.genre %>">
+                                                    <% } %>
+                                                        <% } %>
+                                </form>
+                            </div>
+
+                            <div class="filter-group">
+                                <span class="filter-title">Genre</span>
+                                <ul class="filter-list">
+                                    <li><a href="/products">Tout voir</a></li>
+                                    <li><a href="/products?genre=homme">Hommes</a></li>
+                                    <li><a href="/products?genre=femme">Femmes</a></li>
+                                </ul>
+                            </div>
+                            <div class="filter-group">
+                                <span class="filter-title">Catégories</span>
+                                <ul class="filter-list">
+                                    <li><a href="/products">Tout voir</a></li>
+                                    <li><a href="/products?category=chaussure">Chaussure</a></li>
+                                    <li><a href="/products?category=pantalon">Pantalon</a></li>
+                                    <li><a href="/products?category=jacket">Jacket</a></li>
+                                    <li><a href="/products?category=robe">Robe</a></li>
+                                    <li><a href="/products?category=haut">Haut</a></li>
+                                    <li><a href="/products?category=bas">Bas</a></li>
+                                    <li><a href="/products?category=accessoire">Accessoire</a></li>
+                                </ul>
+                            </div>
+                            <div class="filter-group">
+                                <span class="filter-title">Prix Max (<span id="priceValue">200</span>€)</span>
+                                <input type="range" min="0" max="1000"
+                                    value="<%= (typeof filters !== 'undefined' && filters.maxPrice) ? filters.maxPrice : 200 %>"
+                                    id="priceRange" style="width: 100%;">
+                                <div class="flex justify-between text-muted" style="font-size: 0.9rem;">
+                                    <span>0€</span>
+                                    <span>1000€</span>
+                                </div>
+                                <button id="applyPriceFilter" class="btn btn-outline"
+                                    style="width: 100%; margin-top: 1rem; padding: 0.5rem; font-size: 0.9rem;">Filtrer</button>
+                            </div>
+
+                            <script>
+                                const priceRange = document.getElementById('priceRange');
+                                const priceValue = document.getElementById('priceValue');
+                                const applyBtn = document.getElementById('applyPriceFilter');
+
+                                // Mettre à jour la valeur affichée
+                                if (priceRange) {
+                                    priceValue.textContent = priceRange.value;
+                                    priceRange.addEventListener('input', (e) => {
+                                        priceValue.textContent = e.target.value;
+                                    });
+
+                                    // Appliquer le filtre
+                                    applyBtn.addEventListener('click', () => {
+                                        const currentUrl = new URL(window.location.href);
+                                        currentUrl.searchParams.set('maxPrice', priceRange.value);
+                                        window.location.href = currentUrl.toString();
+                                    });
+                                }
+                            </script>
+                        </aside>
+
+                        <!-- Grille Produits -->
+                        <div>
+                            <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+                                <span class="text-muted">
+                                    <%= products.length %> articles trouvés
+                                </span>
+                                <select class="form-control" style="width: auto;">
+                                    <option>Trier par : Pertinence</option>
+                                    <option>Prix : Croissant</option>
+                                    <option>Prix : Décroissant</option>
+                                </select>
+                            </div>
+
+                            <div class="products-grid" style="padding-top: 0;">
+                                <% products.forEach((product, index)=> { %>
+                                    <div class="product-card animate-fade-up" style="--i: <%= index %>;">
+                                        <div class="product-image-container">
+                                            <img src="<%= product.image %>" alt="<%= product.name %>"
+                                                class="product-image">
+                                            <div class="product-overlay">
+                                                <a href="/products/<%= product._id %>" class="btn btn-primary"
+                                                    style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Voir Détails</a>
+                                            </div>
+                                        </div>
+                                        <div class="product-info">
+                                            <span class="product-category">
+                                                <%= product.category %>
+                                            </span>
+                                            <h3>
+                                                <%= product.name %>
+                                            </h3>
+                                            <div class="product-price">
+                                                <span>
+                                                    <%= product.price %> €
+                                                </span>
+                                                <button class="btn btn-outline"
+                                                    style="padding: 0.25rem 0.5rem; border:none;"
+                                                    title="Ajouter au panier">🛒</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <% } %>
+
+                    <%- include('partials/footer') %>
 </body>
 
 </html>

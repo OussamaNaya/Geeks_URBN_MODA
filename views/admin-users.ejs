@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Utilisateurs - URBN MODA</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <main class="container">
+            <div style="margin: 3rem 0;">
+                <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+                    <h1>Utilisateurs</h1>
+                    <a href="/admin/dashboard" class="btn btn-outline">← Retour Dashboard</a>
+                </div>
+
+                <div class="cart-container-box">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Rôle</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% users.forEach(u=> { %>
+                                <tr>
+                                    <td>
+                                        <span style="font-weight: 600;">
+                                            <%= u.name %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <%= u.email %>
+                                    </td>
+                                    <td>
+                                        <span
+                                            style="padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; background: <%= u.role === 'admin' ? '#eef2ff' : '#f9f9f9' %>; color: <%= u.role === 'admin' ? '#4f46e5' : '#666' %>;">
+                                            <%= u.role %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <% if (u.role !=='admin' ) { %>
+                                            <button onclick="deleteUser('<%= u._id %>')" class="btn btn-accent"
+                                                style="padding: 0.25rem 0.75rem; font-size: 0.85rem;">Supprimer</button>
+                                            <% } else { %>
+                                                <small class="text-muted">Admin</small>
+                                                <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            async function deleteUser(id) {
+                if (confirm('Supprimer cet utilisateur ? Cette action est irréversible.')) {
+                    try {
+                        const res = await fetch('/api/users/' + id, { method: 'DELETE' });
+                        if (res.ok) window.location.reload();
+                        else alert('Erreur suppression');
+                    } catch (e) {
+                        alert('Erreur réseau');
+                    }
+                }
+            }
+        </script>
+
+        <%- include('partials/footer') %>
+</body>
+
+</html>
