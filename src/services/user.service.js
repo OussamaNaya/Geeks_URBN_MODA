@@ -8,6 +8,10 @@ const bcrypt = require('bcryptjs');
 exports.createUser = async (userData) => {
   const { name, email, password, role } = userData;
 
+  if(role != "user" && role != "admin"){
+    throw new Error("Role invalid !");
+  }
+
   const existingUser = await User.findOne({ email });
   if (existingUser) {
     throw new Error("User already exists");

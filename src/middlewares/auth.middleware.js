@@ -7,10 +7,21 @@ const authMiddleware = (req, res, next) => {
     try {
         const verified = jwt.verify(token, process.env.JWT_SECRET);
         req.user = verified;
+        // console.log("authMiddleware ? authMiddleware = ", req.user);
         next();
     } catch (err) {
         res.status(400).json({ message: 'Invalid Token' });
     }
 };
 
-module.exports = authMiddleware;
+const isAdmin = (req, res, next) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Access denied (admin only)" });
+  }
+  next();
+};
+
+module.exports = {
+  authMiddleware,
+  isAdmin
+};

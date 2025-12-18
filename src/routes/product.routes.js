@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const productController = require('../controllers/product.controller');
-const authMiddleware = require('../middlewares/auth.middleware');
+const { authMiddleware, isAdmin } = require('../middlewares/auth.middleware');
 
 // CRUD routes
 router.get('/', productController.getAllProducts);
