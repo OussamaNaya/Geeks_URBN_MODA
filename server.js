@@ -4,6 +4,8 @@ const cookieParser = require('cookie-parser');
 const session = require('express-session');
 const dotenv = require('dotenv');
 const path = require('path');
+const productService = require('./src/services/product.service');
+const { authMiddleware, isAdmin } = require('./src/middlewares/auth.middleware');
 
 dotenv.config();
 
@@ -45,6 +47,45 @@ app.get('/test', (req, res) => {
 app.get('/', (req, res) => res.render('index'));
 app.get('/contact', (req, res) => res.render('contact'));
 app.get('/about', (req, res) => res.render('about'));
+
+//////// Pages dynamiques
+// Page Produits - visible pour tout le monde
+app.get('/products', async (req, res) => {
+    try {
+        const products = await productService.getAllProducts();
+        res.render('products', { products });
+    } catch (err) {
+        res.status(500).send('Erreur lors du chargement des produits');
+    }
+});
+
+// Page Détails Produit - visible pour tout le monde
+app.get('/products/:id', async (req, res) => {
+    try {
+        const product = await productService.getProductById(req.params.id);
+        if (!product) return res.status(404).send('Produit non trouvé');
+        res.render('product-details', { product });
+    } catch (err) {
+        res.status(500).send('Erreur lors du chargement du produit');
+    }
+});
+
+// Page Cart - seulement utilisateur connecté
+app.get('/cart', authMiddleware, (req, res) => {
+    const cart = req.session.cart || [];
+    res.render('cart', { cart });
+});
+
+// Page Checkout - seulement utilisateur connecté
+app.get('/checkout', authMiddleware, (req, res) => {
+    const cart = req.session.cart || [];
+    res.render('checkout', { cart });
+});
+
+// Page Admin Ajouter Produits - seulement admin
+app.get('/admin/products/add', authMiddleware, isAdmin, (req, res) => {
+    res.render('add-product'); // créer page ejs add-product.ejs
+});
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
