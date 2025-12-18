@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Produits - URBN MODA</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <h2>Nos Produits</h2>
+        <ul class="products">
+            <% products.forEach(product => { %>
+                <li>
+                    <a href="/products/<%= product._id %>">
+                        <img src="<%= product.image %>" alt="<%= product.name %>">
+                        <h3><%= product.name %></h3>
+                        <p><%= product.price %> MAD</p>
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

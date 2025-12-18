@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Panier</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Votre Panier</h1>
+    <ul>
+        <% cart.forEach(item => { %>
+            <li><%= item.name %> - <%= item.price %> MAD - <%= item.quantity %></li>
+        <% }) %>
+    </ul>
+    <p>Total : <%= total %> MAD</p>
+    <a href="/checkout">Passer à la caisse</a>
+    <%- include('partials/footer') %>
+</body>
+</html>

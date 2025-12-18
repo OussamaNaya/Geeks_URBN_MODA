@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Checkout</h1>
+    <p>Montant total : <%= total %> MAD</p>
+    <form action="/checkout" method="POST">
+        <label>Nom :</label><input type="text" name="name"><br>
+        <label>Adresse :</label><input type="text" name="address"><br>
+        <button type="submit">Confirmer la commande</button>
+    </form>
+    <%- include('partials/header') %>
+</body>
+</html>

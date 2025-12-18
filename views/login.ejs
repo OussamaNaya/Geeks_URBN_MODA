@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Connexion</h1>
+    <form action="/api/auth/login" method="POST">
+        <label>Email :</label><input type="email" name="email" required><br>
+        <label>Mot de passe :</label><input type="password" name="password" required><br>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p><a href="/register">Créer un compte</a></p>
+    <%- include('partials/footer') %>
+</body>
+</html>

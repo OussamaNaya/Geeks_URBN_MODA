@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Contactez-nous</h1>
+    <form action="/contact" method="POST">
+        <label>Nom :</label><input type="text" name="name"><br>
+        <label>Email :</label><input type="email" name="email"><br>
+        <label>Message :</label><textarea name="message"></textarea><br>
+        <button type="submit">Envoyer</button>
+    </form>
+    <%- include('partials/footer') %>
+</body>
+</html>
