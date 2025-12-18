@@ -90,14 +90,18 @@
 
         <!-- Chatbox Widget -->
         <div id="chat-widget" class="chat-widget">
-            <button id="chat-toggle" class="chat-toggle btn btn-primary">
-                💬 Aide
+            <button id="chat-toggle" class="chat-toggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Aide URBN</span>
             </button>
 
             <div id="chat-window" class="chat-window">
                 <div class="chat-header">
-                    <h4>Support URBN MODA</h4>
-                    <button onclick="toggleChat()" class="close-chat">×</button>
+                    <div class="flex items-center">
+                        <span class="status-dot"></span>
+                        <h4>Support URBN MODA</h4>
+                    </div>
+                    <button onclick="toggleChat()" class="close-chat" aria-label="Fermer le chat">×</button>
                 </div>
                 <div id="chat-messages" class="chat-messages">
                     <div class="message bot">
@@ -107,8 +111,9 @@
                 <div class="chat-input-area">
                     <input type="text" id="chat-input" placeholder="Écrivez votre message..."
                         onkeypress="handleEnter(event)">
-                    <button onclick="sendMessage()" class="btn btn-accent"
-                        style="padding: 0.5rem 1rem;">Envoyer</button>
+                    <button onclick="sendMessage()" class="send-btn" aria-label="Envoyer">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
                 </div>
             </div>
         </div>
