@@ -31,6 +31,16 @@ exports.addProduct = async (req, res) => {
     }
 };
 
+// POST add a list of products
+exports.addProducts = async (req, res) => {
+    try {
+        const product = await productService.addProducts(req.body);
+        res.status(201).json({ message: 'Product added', product });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+
 // PUT update product
 exports.updateProduct = async (req, res) => {
     try {

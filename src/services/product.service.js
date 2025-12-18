@@ -16,6 +16,14 @@ exports.addProduct = async (productData) => {
     return await product.save();
 };
 
+// Ajouter plusieurs produits (liste)
+exports.addProducts = async (productsList) => {
+    if (!Array.isArray(productsList)) {
+        throw new Error("Veuillez fournir un tableau de produits !");
+    }
+    return await Product.insertMany(productsList);
+};
+
 // Mettre à jour un produit
 exports.updateProduct = async (id, productData) => {
     return await Product.findByIdAndUpdate(id, productData, { new: true });
